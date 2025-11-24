@@ -1,0 +1,97 @@
+﻿<Window x:Class="Inventory.Modify"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+        xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+        xmlns:local="clr-namespace:Inventory"
+        mc:Ignorable="d"
+        Title="Modify" Height="450" Width="800">
+    <Window.Background>
+        <ImageBrush ImageSource="/Image/modifybackground1.jpg" Stretch="UniformToFill"/>
+        
+    </Window.Background>
+    
+<Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+            <RowDefinition Height="Auto"></RowDefinition>
+        </Grid.RowDefinitions>
+        <StackPanel Orientation="Horizontal" Grid.Row="0" Margin="0,20,0,102" HorizontalAlignment="Center">
+            <Button Height="40" Width="100" Background="White" Foreground="Black" FontWeight="Bold" Margin="0,0,0,0" FontSize="20" BorderBrush="LightGreen" Click="Button_Click_1">Home</Button>
+            <Button Height="40" Width="100" Background="Black" Foreground="White" FontWeight="Bold" Margin="0,0,0,0" FontSize="20" BorderBrush="LightGreen" Click="Button_Click">Inventory</Button>
+        </StackPanel>
+
+        <Border BorderBrush="LightGreen" BorderThickness="2" CornerRadius="10" Margin="20,75,20,20" Background="#F2FFFFFF">
+
+            <StackPanel Grid.Row="1" Margin="20,30,20,20" Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock Margin="10,0,0,0" FontWeight="Bold" VerticalAlignment="Center">Item ID / SKU / Barcode:</TextBlock>
+                <TextBox x:Name="lookupitemid"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen"/>
+                <Button Background="White" FontWeight="Bold" BorderBrush="LightGreen" Margin="10,0,0,0" VerticalAlignment="Center" Width="60" Height="30" Click="Button_Click_2">Look Up</Button>
+            </StackPanel>
+        </Border>
+        <Border Grid.Row="2" BorderBrush="LightGreen" BorderThickness="2" CornerRadius="10" Margin="20,0,20,20" Background="#F2FFFFFF">
+          <StackPanel Margin="20,30,20,20" Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock FontWeight="Bold">New Item Name:</TextBlock>
+                <TextBox x:Name="modifyitemname"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="15"/>
+              <TextBlock Margin="10,0,0,0" FontWeight="Bold">New Category:</TextBlock>
+                <TextBox x:Name="modifycategory"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="15"/>
+                <TextBlock FontWeight="Bold" Margin="10,0,0,0">New Quantity:</TextBlock>
+                <TextBox x:Name="modifyquantity"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="4"/>
+                <TextBlock Margin="10,0,0,0" FontWeight="Bold">New Unit of Measurement(pieces/boxes/liters)</TextBlock>
+                <TextBox x:Name="modifymeasurementunit"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="10"/>
+                <TextBlock Margin="5,0,0,0" FontWeight="Bold">New Price:</TextBlock>
+                <TextBox x:Name="modifyprice"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="8"/>
+            </StackPanel>
+        </Border>
+
+        <Border Grid.Row="3" BorderBrush="LightGreen" BorderThickness="2" CornerRadius="10" Margin="20,0,20,2" Background="#F2FFFFFF">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <TextBlock FontWeight="Bold">New Purchase Price:</TextBlock>
+                <TextBox x:Name="modifypurchaseprice"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="25"/>
+                <TextBlock FontWeight="Bold">New Supplier:</TextBlock>
+                    <TextBox x:Name="modifysupplier"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="25"/>
+                    <TextBlock Margin="10,0,0,0" FontWeight="Bold">New Location:</TextBlock>
+                <TextBox x:Name="modifylocation"  Width="121" Height="23" Margin="5,0,0,0" BorderBrush="LightGreen" MaxLength="20"/>
+            </StackPanel>
+              
+        </Border>
+        <Border  Grid.Row="4" Margin="0,10,0,10" BorderBrush="LightGreen" BorderThickness="2" HorizontalAlignment="Center" CornerRadius="10" Background="#F2FFFFFF"  Width="90" Height="30">
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center" Background="#F2FFFFFF">
+                <Button Background="#F2FFFFFF" Foreground="Black" BorderBrush="White" FontWeight="Bold" Margin="5,0,0,0" HorizontalAlignment="Center" VerticalAlignment="Center" Width="60" Height="25" Click="Button_Click_3">Replace</Button>
+            </StackPanel>
+        </Border>
+
+        <StackPanel Grid.Row="5" HorizontalAlignment="Center">
+            <DataGrid
+                x:Name="modifydatagrid" AutoGenerateColumns="False" IsReadOnly="True" Background="#F2FFFFFF" Height="250" FontWeight="Bold">
+
+                <DataGrid.Resources>
+                    <Style TargetType="DataGridColumnHeader">
+                        <Setter Property="Background" Value="#F2FFFFFF"/>
+                        <Setter Property="Foreground" Value="Black"/>
+                        <Setter Property="FontWeight" Value="Bold"/>
+                        <Setter Property="BorderBrush" Value="Black"/>
+                        <Setter Property="BorderThickness" Value="0,0,1,0"/>
+                        <Setter Property="Padding" Value="2"/>
+                    </Style>
+                </DataGrid.Resources>
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Item Name" Binding="{Binding Name}"/>
+                    <DataGridTextColumn Header="Item ID" Binding="{Binding ID}"/>
+                    <DataGridTextColumn Header="Category" Binding="{Binding Category}"/>
+                    <DataGridTextColumn Header="Quantity" Binding="{Binding Quantity}"/>
+                    <DataGridTextColumn Header="Unit" Binding="{Binding Unit}"/>
+                    <DataGridTextColumn Header="Price" Binding="{Binding Price}"/>
+                    <DataGridTextColumn Header="Purchase Price" Binding="{Binding Purchase}"/>
+                    <DataGridTextColumn Header="Supplier" Binding="{Binding Supplier}"/>
+                    <DataGridTextColumn Header="Location" Binding="{Binding Location}"/>
+                    <DataGridTextColumn Header="Date" Binding="{Binding Date}"/>
+                </DataGrid.Columns>
+            </DataGrid>
+        </StackPanel>
+    </Grid>
+</Window>
